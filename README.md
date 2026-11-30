@@ -38,6 +38,12 @@ Generate AI videos from text prompts or images directly from Claude, VS Code, or
 | `veo_list_actions` | List all available Veo API actions and corresponding tools. |
 | `veo_get_prompt_guide` | Get guidance on writing effective prompts for Veo video generation. |
 
+## Kiro
+
+[![Add Veo to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=acedatacloud-veo&config=%7B%22url%22%3A%22https%3A%2F%2Fveo.mcp.acedata.cloud%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7BACEDATACLOUD_API_TOKEN%7D%22%7D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+
+See the [Kiro setup guide](https://github.com/AceDataCloud/VeoMCP/blob/main/readme/KIRO.md) for credentials, the first model lookup, and the pinned local package.
+
 ## Connect: hosted OAuth, API token, or local stdio
 
 The hosted endpoint is `https://veo.mcp.acedata.cloud/mcp`. Choose one route for the MCP client:
