@@ -6,6 +6,7 @@ from pydantic import Field
 
 from core.client import client
 from core.server import mcp
+from core.tool_annotations import EXTERNAL_WRITE
 from core.types import (
     DEFAULT_ASPECT_RATIO,
     DEFAULT_MODEL,
@@ -16,7 +17,7 @@ from core.types import (
 from core.utils import format_video_result
 
 
-@mcp.tool()
+@mcp.tool(annotations=EXTERNAL_WRITE)
 async def veo_text_to_video(
     prompt: Annotated[
         str,
@@ -88,7 +89,7 @@ async def veo_text_to_video(
     return format_video_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=EXTERNAL_WRITE)
 async def veo_image_to_video(
     prompt: Annotated[
         str,
@@ -171,7 +172,7 @@ async def veo_image_to_video(
     return format_video_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=EXTERNAL_WRITE)
 async def veo_get_1080p(
     video_id: Annotated[
         str,

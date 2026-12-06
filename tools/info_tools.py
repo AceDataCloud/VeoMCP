@@ -1,9 +1,10 @@
 """Informational tools for Veo API."""
 
 from core.server import mcp
+from core.tool_annotations import READ
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ)
 async def veo_list_models() -> str:
     """List all available Veo models and their capabilities.
 
@@ -53,7 +54,7 @@ Resolution Options:
 """
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ)
 async def veo_list_actions() -> str:
     """List all available Veo API actions and corresponding tools.
 
@@ -98,7 +99,7 @@ Tips:
 """
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ)
 async def veo_get_prompt_guide() -> str:
     """Get guidance on writing effective prompts for Veo video generation.
 

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ace-veo",
+  "version": "2026.1207.0",
+  "description": "Create Veo videos from text or reference images, describe a camera move, and retrieve the finished clip. Use a supported model for the chosen inputs.",
+  "author": {
+    "name": "Ace Data Cloud",
+    "url": "https://platform.acedata.cloud"
+  },
+  "homepage": "https://platform.acedata.cloud/services/73cd74ba-a1bd-4a12-8df6-11d64c38df14",
+  "repository": "https://github.com/AceDataCloud/VeoMCP",
+  "license": "MIT",
+  "keywords": [
+    "video generation",
+    "reference images",
+    "camera motion"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Veo",
+        "shortDescription": "Generate videos from a scene",
+        "longDescription": "Create Veo videos from text or reference images, describe a camera move, and retrieve the finished clip. Use a supported model for the chosen inputs. Use a supported reference for image-to-video. Retrieve the original task to get its final media URL. Connect an Ace Data Cloud account with access to Veo.",
+        "developerName": "Ace Data Cloud",
+        "category": "Creativity",
+        "websiteURL": "https://platform.acedata.cloud/services/73cd74ba-a1bd-4a12-8df6-11d64c38df14?utm_source=openai&utm_medium=referral&utm_campaign=evergreen",
+        "supportURL": "https://platform.acedata.cloud/support",
+        "privacyPolicyURL": "https://platform.acedata.cloud/privacy",
+        "termsOfServiceURL": "https://platform.acedata.cloud/terms",
+        "defaultPrompt": [
+          "Which Veo models accept reference images?",
+          "Create a short clip of a train arriving in the rain.",
+          "Animate my sample station photo with a gentle camera movement."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Which Veo models accept reference images",
+              "prompt": "Which Veo models accept reference images?",
+              "tools_triggered": "veo_list_models",
+              "expected_behavior": "Return the applicable model choices."
+            },
+            {
+              "description": "How can I write a prompt for a tracking shot",
+              "prompt": "How can I write a prompt for a tracking shot?",
+              "tools_triggered": "veo_get_prompt_guide",
+              "expected_behavior": "Explain camera-motion instructions without generating."
+            },
+            {
+              "description": "Create a short clip of a train arriving in the rain",
+              "prompt": "Create a short clip of a train arriving in the rain.",
+              "tools_triggered": "veo_text_to_video",
+              "expected_behavior": "Submit one text-to-video task."
+            },
+            {
+              "description": "Animate my sample station photo with a gentle camera movement using reviewer-owned inputs or completed task IDs supplied in the private review details",
+              "prompt": "Animate my sample station photo with a gentle camera movement.",
+              "tools_triggered": "veo_image_to_video",
+              "expected_behavior": "Use the supplied reference and compatible model."
+            },
+            {
+              "description": "Return my completed train video using reviewer-owned inputs or completed task IDs supplied in the private review details",
+              "prompt": "Return my completed train video.",
+              "tools_triggered": "veo_get_task",
+              "expected_behavior": "Look up the original supplied ID and show its completed clip."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The user requested ideas only. Respond within the conversation without starting a task or sending a prompt.",
+              "prompt": "Suggest three ideas for a video. Keep this in chat; do not use tools or generate media."
+            },
+            {
+              "description": "The plugin has no social publishing tool. Explain the limit without uploading or submitting media.",
+              "prompt": "Post the completed video to my social media accounts."
+            },
+            {
+              "description": "The user has not supplied the required source. Ask for the reference or identifier and wait for it.",
+              "prompt": "Check an earlier video task for me. I have not supplied its ID in this chat."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Create Veo videos from text or reference images, describe a camera move, and retrieve the finished clip. Use a supported model for the chosen inputs."
+      }
+    }
+  }
+}
