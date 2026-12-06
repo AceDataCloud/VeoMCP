@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "veo": {
+      "type": "http",
+      "url": "https://veo.mcp.acedata.cloud/mcp"
+    }
+  }
+}

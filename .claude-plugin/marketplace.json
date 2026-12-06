@@ -1,0 +1,16 @@
+{
+  "name": "acedatacloud-veo",
+  "owner": {
+    "name": "Ace Data Cloud"
+  },
+  "metadata": {
+    "description": "Veo for Claude through Ace Data Cloud."
+  },
+  "plugins": [
+    {
+      "name": "ace-veo",
+      "source": "./claude",
+      "description": "Create Google Veo videos from a description or supported reference images."
+    }
+  ]
+}
