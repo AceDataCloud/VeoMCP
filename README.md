@@ -1,10 +1,6 @@
 # VeoMCP
 
-Using FastGPT? [Install Veo and run your first workflow](https://github.com/AceDataCloud/MCPs/blob/main/veo/fastgpt/README.md) · [中文图文教程](https://github.com/AceDataCloud/MCPs/blob/main/veo/fastgpt/README_zh_CN.md)
-
-[![VeoMCP remote MCP on Glama](https://glama.ai/mcp/connectors/io.github.AceDataCloud/mcp-veo/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.AceDataCloud/mcp-veo)
-
-[![VeoMCP MCP on Glama](https://glama.ai/mcp/servers/AceDataCloud/VeoMCP/badges/score.svg)](https://glama.ai/mcp/servers/AceDataCloud/VeoMCP)
+A [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for text-to-video and image-to-video generation using [Veo](https://deepmind.google/technologies/veo/) through the [AceDataCloud API](https://platform.acedata.cloud?utm_source=github&utm_medium=referral&utm_campaign=evergreen).
 
 <!-- mcp-name: io.github.AceDataCloud/mcp-veo -->
 
@@ -14,17 +10,25 @@ Using FastGPT? [Install Veo and run your first workflow](https://github.com/AceD
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![MCP](https://img.shields.io/badge/MCP-Compatible-green.svg)](https://modelcontextprotocol.io)
 
-A [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for AI video generation using [Veo](https://deepmind.google/technologies/veo/) through the [AceDataCloud API](https://platform.acedata.cloud?utm_source=github&utm_medium=referral&utm_campaign=evergreen).
+[Connect](#connect-hosted-oauth-api-token-or-local-stdio) · [Tools](#tool-reference) · [Client setup](#client-setup)
 
-Generate AI videos from text prompts or images directly from Claude, VS Code, or any MCP-compatible client.
+## Connect: hosted OAuth, API token, or local stdio
 
-## Use Veo in Gemini CLI
+The hosted endpoint is `https://veo.mcp.acedata.cloud/mcp`. Choose one route for the MCP client:
 
-Install the extension with `gemini extensions install https://github.com/AceDataCloud/VeoMCP`. In an interactive Gemini CLI session, run `/mcp auth veo`. Sign in to Ace Data Cloud in your browser and approve access. Return to the session and run `/mcp list` to confirm the connection.
+| Route | When to use it | Credential setup |
+|---|---|---|
+| [Hosted OAuth](#hosted-oauth-examples) | The client supports remote MCP OAuth | Add only the URL, then sign in to AceDataCloud and approve access. No token needs to be pasted into client configuration. |
+| [Hosted API token](#hosted-api-token) | The client cannot finish OAuth, or you need an explicit integration credential | Send an AceDataCloud API token in the `Authorization: Bearer …` header. Keep it in a local secret store or environment variable. |
+| [Local stdio](#local-stdio) | The client runs a local MCP process | Install `mcp-veo` and pass `ACEDATACLOUD_API_TOKEN` to that process. It still calls the AceDataCloud API. |
 
-Inside Gemini CLI, run `/veo-check` for a read-only reference check. Generation uses your application’s Credits. Submit once, save the task ID and retrieve the original task for the result.
+### Check before using the service
 
-To upgrade an existing installation, run `gemini extensions list`, find the installed name for this repository, then run `gemini extensions update <installed-name>` and start a new session.
+1. `https://veo.mcp.acedata.cloud/health` returning `{"status":"ok"}` checks endpoint reachability only.
+2. Confirm that the MCP client loads tools. `veo_list_models` is a reference tool; it does not verify downstream API access or balance.
+3. Use a documented service operation for an end-to-end check after reviewing [current service documentation](https://platform.acedata.cloud/documents/veo-mcp?utm_source=github&utm_medium=referral&utm_campaign=evergreen) and displayed pricing. If the result contains a task ID, call `veo_get_task` on that same ID until terminal success or failure. Do not resubmit the operation just to check progress.
+
+For **401**, check which auth route the client used and whether the token or OAuth session is valid. A **403** may mean an account permission or content moderation failure; read the returned error. Insufficient balance and downstream service failures need their own diagnosis. A listed tool or submitted task does not prove a successful result.
 
 ## Features
 
@@ -48,25 +52,82 @@ To upgrade an existing installation, run `gemini extensions list`, find the inst
 | `veo_list_actions` | List all available Veo API actions and corresponding tools. |
 | `veo_get_prompt_guide` | Get guidance on writing effective prompts for Veo video generation. |
 
-## Kiro
+## Available Tools
 
-[![Add Veo to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=acedatacloud-veo&config=%7B%22url%22%3A%22https%3A%2F%2Fveo.mcp.acedata.cloud%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7BACEDATACLOUD_API_TOKEN%7D%22%7D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
+### Video Generation
 
-See the [Kiro setup guide](https://github.com/AceDataCloud/VeoMCP/blob/main/readme/KIRO.md) for credentials, the first model lookup, and the pinned local package.
+| Tool                 | Description                            |
+| -------------------- | -------------------------------------- |
+| `veo_text_to_video`  | Generate video from a text prompt      |
+| `veo_image_to_video` | Generate video from reference image(s) |
+| `veo_get_1080p`      | Get high-resolution 1080p version      |
 
-## Connect: hosted OAuth, API token, or local stdio
+### Tasks
 
-The hosted endpoint is `https://veo.mcp.acedata.cloud/mcp`. Choose one route for the MCP client:
+| Tool                  | Description                  |
+| --------------------- | ---------------------------- |
+| `veo_get_task`        | Query a single task status   |
+| `veo_get_tasks_batch` | Query multiple tasks at once |
 
-| Route | When to use it | Credential setup |
-|---|---|---|
-| Hosted OAuth | The client supports remote MCP OAuth | Add only the URL, then sign in to AceDataCloud and approve access. No token needs to be pasted into client configuration. |
-| Hosted API token | The client cannot finish OAuth, or you need an explicit integration credential | Send an AceDataCloud API token in the `Authorization: Bearer …` header. Keep it in a local secret store or environment variable. |
-| Local stdio | The client runs a local MCP process | Install `mcp-veo` and pass `ACEDATACLOUD_API_TOKEN` to that process. It still calls the AceDataCloud API. |
+### Information
 
-The hosted service advertises OAuth metadata and Dynamic Client Registration (DCR). **DCR registers the client application; it is not an API key.** OAuth signs you in and the client sends the resulting Bearer token; it may reuse or create an API credential for the account. Browser sign-in still requires an AceDataCloud account. The hosted service can be metered: review [current service documentation](https://platform.acedata.cloud/documents/veo-mcp?utm_source=github&utm_medium=referral&utm_campaign=evergreen) and displayed pricing before a real operation. Do not configure both an OAuth login and a fixed `Authorization` header for the same server.
+| Tool                   | Description                    |
+| ---------------------- | ------------------------------ |
+| `veo_list_models`      | List available Veo models      |
+| `veo_list_actions`     | List available API actions     |
+| `veo_get_prompt_guide` | Get video prompt writing guide |
+
+## Usage Examples
+
+### Generate Video from Text
+
+```
+User: Create a video of a sunset over the ocean
+
+Claude: I'll generate a sunset video for you.
+[Calls veo_text_to_video with prompt="Cinematic shot of a golden sunset over the ocean, waves gently rolling, warm colors reflecting on the water"]
+```
+
+### Animate an Image
+
+```
+User: Animate this product image to make it rotate slowly
+
+Claude: I'll create a video from your image.
+[Calls veo_image_to_video with image_urls=["product_image.jpg"], prompt="Product slowly rotates 360 degrees, studio lighting"]
+```
+
+### Create Image Transition
+
+```
+User: Create a video that transitions between these two landscape photos
+
+Claude: I'll create a transition video between your images.
+[Calls veo_image_to_video with image_urls=["img1.jpg", "img2.jpg"], prompt="Smooth cinematic transition between scenes"]
+```
+
+## Available Models
+
+| Model                    | Text2Video | Image2Video | Image Input           |
+| ------------------------ | ---------- | ----------- | --------------------- |
+| `veo3`                   | ✅         | ✅          | 1-3 images            |
+| `veo3-fast`              | ✅         | ✅          | 1-3 images            |
+| `veo31`                  | ✅         | ✅          | 1-3 images            |
+| `veo31-fast`             | ✅         | ✅          | 1-3 images            |
+| `veo31-fast-ingredients` | ❌         | ✅          | 1-3 images (fusion)   |
+
+**Aspect Ratios**:
+
+- `16:9` - Landscape/widescreen (default)
+- `9:16` - Portrait/vertical (social media)
+
+## Client setup
+
+[FastGPT](#fastgpt) · [Gemini CLI](#use-veo-in-gemini-cli) · [Glama](#glama) · [Kiro](#kiro)
 
 ### Hosted OAuth examples
+
+The hosted service advertises OAuth metadata and Dynamic Client Registration (DCR). **DCR registers the client application; it is not an API key.** After you approve access, the client sends the resulting Bearer token to the MCP server. Browser sign-in still requires an AceDataCloud account. The hosted service can be metered: review [current service documentation](https://platform.acedata.cloud/documents/veo-mcp?utm_source=github&utm_medium=referral&utm_campaign=evergreen) and displayed pricing before a real operation. Do not configure both an OAuth login and a fixed `Authorization` header for the same server.
 
 - **Claude and Claude Desktop chat:** Add a remote custom connector in `Customize → Connectors → Add custom connector`, enter `https://veo.mcp.acedata.cloud/mcp`, select sign-in, and choose **Register automatically** if Claude asks how to register its OAuth client. Complete consent. Claude Desktop's local `claude_desktop_config.json` is a separate setup. [Claude connector guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 - **Claude Code:** `claude mcp add --transport http --scope user veo https://veo.mcp.acedata.cloud/mcp`, then `claude mcp login veo`. Check `/mcp`. [Claude Code MCP guide](https://code.claude.com/docs/en/mcp).
@@ -190,82 +251,29 @@ For Claude Desktop local MCP, merge this entry into the file opened by its devel
 
 Keep this user-level file private. Self-hosted HTTP uses `mcp-veo --transport http --port 8000`; expose it only with suitable network and TLS controls. Local execution still calls the AceDataCloud API.
 
-### Check before using the service
+### FastGPT
 
-1. `https://veo.mcp.acedata.cloud/health` returning `{"status":"ok"}` checks endpoint reachability only.
-2. Confirm that the MCP client loads tools. `veo_list_models` is a reference tool; it does not verify downstream API access or balance.
-3. Use a documented service operation for an end-to-end check after reviewing [current service documentation](https://platform.acedata.cloud/documents/veo-mcp?utm_source=github&utm_medium=referral&utm_campaign=evergreen) and displayed pricing. If the result contains a task ID, call `veo_get_task` on that same ID until terminal success or failure. Do not resubmit the operation just to check progress.
+[Install Veo and run your first workflow](https://github.com/AceDataCloud/MCPs/blob/main/veo/fastgpt/README.md) · [中文图文教程](https://github.com/AceDataCloud/MCPs/blob/main/veo/fastgpt/README_zh_CN.md)
 
-For **401**, check which auth route the client used and whether the token or OAuth session is valid. A **403** may mean an account permission or content moderation failure; read the returned error. Insufficient balance and downstream service failures need their own diagnosis. A listed tool or submitted task does not prove a successful result.
+### Use Veo in Gemini CLI
 
-## Available Tools
+Install the extension with `gemini extensions install https://github.com/AceDataCloud/VeoMCP`. In an interactive Gemini CLI session, run `/mcp auth veo`. Sign in to Ace Data Cloud in your browser and approve access. Return to the session and run `/mcp list` to confirm the connection.
 
-### Video Generation
+Inside Gemini CLI, run `/veo-check` for a read-only reference check. Generation uses your application’s Credits. Submit once, save the task ID and retrieve the original task for the result.
 
-| Tool                 | Description                            |
-| -------------------- | -------------------------------------- |
-| `veo_text_to_video`  | Generate video from a text prompt      |
-| `veo_image_to_video` | Generate video from reference image(s) |
-| `veo_get_1080p`      | Get high-resolution 1080p version      |
+To upgrade an existing installation, run `gemini extensions list`, find the installed name for this repository, then run `gemini extensions update <installed-name>` and start a new session.
 
-### Tasks
+### Glama
 
-| Tool                  | Description                  |
-| --------------------- | ---------------------------- |
-| `veo_get_task`        | Query a single task status   |
-| `veo_get_tasks_batch` | Query multiple tasks at once |
+[![VeoMCP remote MCP on Glama](https://glama.ai/mcp/connectors/io.github.AceDataCloud/mcp-veo/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.AceDataCloud/mcp-veo)
 
-### Information
+[![VeoMCP MCP on Glama](https://glama.ai/mcp/servers/AceDataCloud/VeoMCP/badges/score.svg)](https://glama.ai/mcp/servers/AceDataCloud/VeoMCP)
 
-| Tool                   | Description                    |
-| ---------------------- | ------------------------------ |
-| `veo_list_models`      | List available Veo models      |
-| `veo_list_actions`     | List available API actions     |
-| `veo_get_prompt_guide` | Get video prompt writing guide |
+### Kiro
 
-## Usage Examples
+[![Add Veo to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=acedatacloud-veo&config=%7B%22url%22%3A%22https%3A%2F%2Fveo.mcp.acedata.cloud%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7BACEDATACLOUD_API_TOKEN%7D%22%7D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
 
-### Generate Video from Text
-
-```
-User: Create a video of a sunset over the ocean
-
-Claude: I'll generate a sunset video for you.
-[Calls veo_text_to_video with prompt="Cinematic shot of a golden sunset over the ocean, waves gently rolling, warm colors reflecting on the water"]
-```
-
-### Animate an Image
-
-```
-User: Animate this product image to make it rotate slowly
-
-Claude: I'll create a video from your image.
-[Calls veo_image_to_video with image_urls=["product_image.jpg"], prompt="Product slowly rotates 360 degrees, studio lighting"]
-```
-
-### Create Image Transition
-
-```
-User: Create a video that transitions between these two landscape photos
-
-Claude: I'll create a transition video between your images.
-[Calls veo_image_to_video with image_urls=["img1.jpg", "img2.jpg"], prompt="Smooth cinematic transition between scenes"]
-```
-
-## Available Models
-
-| Model                    | Text2Video | Image2Video | Image Input           |
-| ------------------------ | ---------- | ----------- | --------------------- |
-| `veo3`                   | ✅         | ✅          | 1-3 images            |
-| `veo3-fast`              | ✅         | ✅          | 1-3 images            |
-| `veo31`                  | ✅         | ✅          | 1-3 images            |
-| `veo31-fast`             | ✅         | ✅          | 1-3 images            |
-| `veo31-fast-ingredients` | ❌         | ✅          | 1-3 images (fusion)   |
-
-**Aspect Ratios**:
-
-- `16:9` - Landscape/widescreen (default)
-- `9:16` - Portrait/vertical (social media)
+See the [Kiro setup guide](https://github.com/AceDataCloud/VeoMCP/blob/main/readme/KIRO.md) for credentials, the first model lookup, and the pinned local package.
 
 ## Configuration
 
@@ -291,6 +299,18 @@ Options:
   --transport        Transport mode: stdio (default) or http
   --port             Port for HTTP transport (default: 8000)
 ```
+
+## API Reference
+
+This server wraps the [AceDataCloud Veo API](https://platform.acedata.cloud/documents/veo-videos?utm_source=github&utm_medium=referral&utm_campaign=evergreen):
+
+- [Veo Videos API](https://platform.acedata.cloud/documents/veo-videos?utm_source=github&utm_medium=referral&utm_campaign=evergreen) - Video generation
+- [Veo Tasks API](https://platform.acedata.cloud/documents/veo-videos?utm_source=github&utm_medium=referral&utm_campaign=evergreen) - Task queries
+
+## Documentation
+
+<!-- canonical-documentation -->
+[Documentation](https://platform.acedata.cloud/documents/veo-mcp?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
 
 ## Development
 
@@ -388,13 +408,6 @@ VeoMCP/
 └── README.md
 ```
 
-## API Reference
-
-This server wraps the [AceDataCloud Veo API](https://platform.acedata.cloud/documents/veo-videos?utm_source=github&utm_medium=referral&utm_campaign=evergreen):
-
-- [Veo Videos API](https://platform.acedata.cloud/documents/veo-videos?utm_source=github&utm_medium=referral&utm_campaign=evergreen) - Video generation
-- [Veo Tasks API](https://platform.acedata.cloud/documents/veo-videos?utm_source=github&utm_medium=referral&utm_campaign=evergreen) - Task queries
-
 ## Contributing
 
 Contributions are welcome! Please:
@@ -404,15 +417,6 @@ Contributions are welcome! Please:
 3. Commit your changes (`git commit -m 'Add amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing`)
 5. Open a Pull Request
-
-## Documentation
-
-<!-- canonical-documentation -->
-[Documentation](https://platform.acedata.cloud/documents/veo-mcp?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
-
-## License
-
-MIT License - see [LICENSE](LICENSE) for details.
 
 ## Links
 
@@ -424,3 +428,7 @@ MIT License - see [LICENSE](LICENSE) for details.
 ---
 
 Made with love by [AceDataCloud](https://platform.acedata.cloud?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
+
+## License
+
+MIT License - see [LICENSE](LICENSE) for details.
