@@ -1,7 +1,7 @@
 {
-  "name": "veo-by-ace-data-cloud",
-  "version": "2026.12.8.3",
-  "description": "Create a Veo video from text or reference frames, then retrieve the original task. Independent integration by Ace Data Cloud.",
+  "name": "veo",
+  "version": "2026.12.8.4",
+  "description": "Create a Veo video from text or reference frames and retrieve the original task.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "veo": {
