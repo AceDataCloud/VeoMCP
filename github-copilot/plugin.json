@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "veo",
+  "version": "2026.1208.0",
+  "description": "Create Veo clips from text or images and check existing clips for video playback fixtures.",
+  "author": {
+    "name": "Ace Data Cloud",
+    "url": "https://github.com/AceDataCloud",
+    "email": "dev@acedata.cloud"
+  },
+  "repository": "https://github.com/AceDataCloud/VeoMCP",
+  "homepage": "https://github.com/AceDataCloud/VeoMCP/tree/main/github-copilot",
+  "license": "MIT",
+  "keywords": [
+    "veo",
+    "videos",
+    "copilot"
+  ],
+  "extensions": {
+    "com.github.copilot": {
+      "logo": "assets/icon.png"
+    }
+  }
+}

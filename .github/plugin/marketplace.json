@@ -1,0 +1,27 @@
+{
+  "name": "acedatacloud-veo-copilot",
+  "owner": {
+    "name": "Ace Data Cloud"
+  },
+  "plugins": [
+    {
+      "name": "veo",
+      "version": "2026.1208.0",
+      "description": "Create Veo clips from text or images and check existing clips for video playback fixtures.",
+      "author": {
+        "name": "Ace Data Cloud",
+        "url": "https://github.com/AceDataCloud",
+        "email": "dev@acedata.cloud"
+      },
+      "homepage": "https://github.com/AceDataCloud/VeoMCP/tree/main/github-copilot",
+      "repository": "https://github.com/AceDataCloud/VeoMCP",
+      "license": "MIT",
+      "keywords": [
+        "veo",
+        "videos",
+        "copilot"
+      ],
+      "source": "./github-copilot"
+    }
+  ]
+}

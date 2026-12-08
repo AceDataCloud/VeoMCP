@@ -1,0 +1,12 @@
+{
+  "id": "veo",
+  "package": "mcp-veo",
+  "version": "2026.12.6.4",
+  "tools": [
+    "veo_list_actions",
+    "veo_list_models",
+    "veo_text_to_video",
+    "veo_image_to_video",
+    "veo_get_task"
+  ]
+}
