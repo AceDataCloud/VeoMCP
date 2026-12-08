@@ -6,8 +6,8 @@
   "plugins": [
     {
       "name": "veo",
-      "version": "2026.1208.0",
-      "description": "Create Veo clips from text or images and check existing clips for video playback fixtures.",
+      "version": "2026.1208.1",
+      "description": "Check local MP4 playback fixtures for H.264, pixel format and dimensions. Retrieve original Veo video tasks or generate clips when requested.",
       "author": {
         "name": "Ace Data Cloud",
         "url": "https://github.com/AceDataCloud",

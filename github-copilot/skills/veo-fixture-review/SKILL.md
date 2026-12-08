@@ -15,6 +15,16 @@ For a saved receipt, run the [fixture checker](scripts/validate_media_fixture.py
 python3 scripts/validate_media_fixture.py veo example-task examples/finished.json
 ```
 
+## Local regression check
+
+Install Python 3 and FFmpeg with ffprobe on PATH. The [stream check](scripts/check_playback.py) compares the first video stream’s codec, pixel format and dimensions with the player contract. Match these options to the actual player or transcoder configuration. The [sample asset](examples/player.mp4) runs offline without a service account. From this skill directory:
+
+```sh
+python3 scripts/check_playback.py examples/player.mp4 --width 160 --height 90
+```
+
+The example is a locally generated H.264/yuv420p MP4 at 160×90. Repeat with an expected VP9 codec to reproduce a player pipeline mismatch. A matching stream header can then be followed by a decode or browser playback test.
+
 ## Available tools
 
 - `veo_list_actions`

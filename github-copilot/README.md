@@ -17,6 +17,10 @@ Install Python 3.10+ and [uv](https://docs.astral.sh/uv/). Set your application 
 
 Choose the action for the supplied text or frames and preserve frame order. For a playback fixture, use the original completed video result and verify the local clip against the player requirements. [Skill and tools](skills/veo-fixture-review/SKILL.md)
 
+## Test a local fixture
+
+The example is a locally generated H.264/yuv420p MP4 at 160×90. Repeat with an expected VP9 codec to reproduce a player pipeline mismatch. A matching stream header can then be followed by a decode or browser playback test. The [runnable check and requirements](skills/veo-fixture-review/SKILL.md#local-regression-check) work without an API key.
+
 ## Existing installations
 
 Run `copilot plugin uninstall veo-by-ace-data-cloud@ace-data-cloud` before installing this version. The service-specific environment key remains the same. Check `copilot mcp list` for one `ace-veo` connection.
