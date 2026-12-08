@@ -1,0 +1,2 @@
+description = "Inspect the Veo service reference"
+prompt = "Call only veo_list_models and summarize its reference data. Do not start a search or media generation."

@@ -1,0 +1,30 @@
+{
+  "name": "veo-by-ace-data-cloud",
+  "version": "2026.12.8",
+  "description": "Create a Veo video from text or reference frames, then retrieve the original task. Independent integration by Ace Data Cloud.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "veo": {
+      "httpUrl": "https://veo.mcp.acedata.cloud/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ACEDATACLOUD_VEO_TOKEN}"
+      },
+      "includeTools": [
+        "veo_list_models",
+        "veo_get_prompt_guide",
+        "veo_text_to_video",
+        "veo_image_to_video",
+        "veo_get_task",
+        "veo_get_tasks_batch"
+      ]
+    }
+  },
+  "settings": [
+    {
+      "name": "Ace Data Cloud Veo API Token",
+      "description": "Paste a raw API Key with access to Veo, without Bearer. Open https://platform.acedata.cloud/console/applications?utm_source=gemini-cli&utm_medium=referral&utm_campaign=evergreen&utm_content=veo-gemini to create or copy a Key and review its permissions.",
+      "envVar": "ACEDATACLOUD_VEO_TOKEN",
+      "sensitive": true
+    }
+  ]
+}
