@@ -6,51 +6,17 @@ from core.tool_annotations import READ
 
 @mcp.tool(annotations=READ)
 async def veo_list_models() -> str:
-    """List all available Veo models and their capabilities.
+    """List Veo generation IDs, input limits and prices."""
+    return """Veo 3.1 Lite generates 8-second videos at 720p or 1080p.
 
-    Shows all available model versions with their features, supported actions,
-    and image input rules. Use this to understand which model to choose
-    for your video generation.
+| Requested ID | List price per successful video |
+|---|---|
+| veo31-lite | 0.90 Credits |
+| veo3-fast, veo31-fast, veo31-fast-ingredients | 0.72 Credits |
+| veo3, veo31 | 7.64 Credits for text or frames |
 
-    Model comparison:
-    - veo3/veo3-fast: Improved quality, 1-3 images supported
-    - veo31/veo31-fast: Latest models, 1-3 images supported
-    - veo31-fast-ingredients: Multi-image fusion mode (ingredients2video action)
-
-    Returns:
-        Table of all models with their capabilities and image rules.
-    """
-    # Last updated: 2026-04-05
-    return """Available Veo Models:
-
-| Model                  | Text2Video | Image2Video | Image Input Rules           |
-|------------------------|------------|-------------|------------------------------|
-| veo3                   | ✅         | ✅          | 1-3 images (first/last)      |
-| veo3-fast              | ✅         | ✅          | 1-3 images (first/last)      |
-| veo31                  | ✅         | ✅          | 1-3 images (first/last)      |
-| veo31-fast             | ✅         | ✅          | 1-3 images (first/last)      |
-| veo31-fast-ingredients  | ❌         | ✅          | 1-3 images (multi-fusion)    |
-
-Image Input Modes:
-- First Frame Mode (1 image): Video starts from your image
-- First/Last Frame Mode (2-3 images): Video interpolates between images
-- Multi-Fusion Mode (veo31-fast-ingredients only): Blends elements from all images
-
-Recommendations:
-- For quick generation: Use '-fast' suffix models
-- For best quality: Use veo31 or veo3 (non-fast)
-- For image fusion: Use veo31-fast-ingredients
-- For text-only: Any model except veo31-fast-ingredients
-
-Aspect Ratios:
-- 16:9: Landscape/widescreen (default)
-- 9:16: Portrait/vertical (social media stories)
-
-Resolution Options:
-- 4k: Highest quality output
-- 1080p: Standard HD resolution
-- gif: Animated GIF format
-
+The older IDs execute Lite and retain their existing tariffs. Legacy ingredients requests cost 0.72 Credits.
+Use one or two ordered images for frames or one to three images for ingredients.
 """
 
 
@@ -84,7 +50,7 @@ Information:
 Workflow Examples:
 1. Quick video: veo_text_to_video → veo_get_task → (optional) veo_get_1080p
 2. Image animation: veo_image_to_video → veo_get_task
-3. Image transition: veo_image_to_video (with 2-3 images) → veo_get_task
+3. Image transition: veo_image_to_video (with 2 images) → veo_get_task
 4. Multi-image fusion: veo_image_to_video (model=veo31-fast-ingredients) → veo_get_task
 
 API Response States:

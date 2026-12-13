@@ -110,11 +110,14 @@ Claude: I'll create a transition video between your images.
 
 | Model                    | Text2Video | Image2Video | Image Input           |
 | ------------------------ | ---------- | ----------- | --------------------- |
-| `veo3`                   | ✅         | ✅          | 1-3 images            |
-| `veo3-fast`              | ✅         | ✅          | 1-3 images            |
-| `veo31`                  | ✅         | ✅          | 1-3 images            |
-| `veo31-fast`             | ✅         | ✅          | 1-3 images            |
+| `veo31-lite` | ✅ | ✅ | 1–2 frames or 1–3 ingredients |
+| `veo3`                   | ✅         | ✅          | 1-2 frames            |
+| `veo3-fast`              | ✅         | ✅          | 1-2 frames            |
+| `veo31`                  | ✅         | ✅          | 1-2 frames            |
+| `veo31-fast`             | ✅         | ✅          | 1-2 frames            |
 | `veo31-fast-ingredients` | ❌         | ✅          | 1-3 images (fusion)   |
+
+All generation IDs execute Veo 3.1 Lite. Explicit Lite costs 0.90 Credits per generation; compatibility IDs retain their existing prices.
 
 **Aspect Ratios**:
 

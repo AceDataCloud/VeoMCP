@@ -10,7 +10,7 @@ Google Veo video generation — Veo 2, Veo 3, Veo 3.1 (incl. fast variants and u
    ![Copy the masked application key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/NanoBananaDify/2522b2f57210597af2db866445319334a1677a23/_assets/tutorial/get-api-key-en.png)
 
 3. In the Command Palette, run **Veo MCP: Set Ace Data Cloud API Key** and paste the raw api key. VS Code stores it in SecretStorage.
-4. In **Chat → Agent**, choose a tool-capable model. Open **Configure Tools**, enable **Veo MCP**, and ask: “Call `veo_list_models`.” List all available Veo models and their capabilities.
+4. In **Chat → Agent**, choose a tool-capable model. Open **Configure Tools**, enable **Veo MCP**, and ask: “Call `veo_list_models`.” List Veo generation IDs, input limits and prices.
 
 Check pricing before generating. If a request returns a task ID, keep it and query that same task for the result.
 
@@ -26,7 +26,7 @@ Check pricing before generating. If a request returns a task ID, keep it and que
 | `veo_get_tasks_batch` | Query multiple video generation tasks at once. |
 | `veo_image_to_video` | Generate AI video from one or more reference images using Veo. |
 | `veo_list_actions` | List all available Veo API actions and corresponding tools. |
-| `veo_list_models` | List all available Veo models and their capabilities. |
+| `veo_list_models` | List Veo generation IDs, input limits and prices. |
 | `veo_text_to_video` | Generate AI video from a text prompt using Veo. |
 
 ### Alternative: manual `mcp.json`

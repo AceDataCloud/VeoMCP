@@ -28,7 +28,7 @@ async def veo_text_to_video(
     model: Annotated[
         VeoModel,
         Field(
-            description="Veo model version. 'veo31'/'veo31-fast' are the latest; 'veo3'/'veo3-fast' remain available. Models with '-fast' suffix are faster but slightly lower quality."
+            description="Select veo31-lite for direct Lite pricing or pass a legacy Veo ID to keep its tariff."
         ),
     ] = DEFAULT_MODEL,
     aspect_ratio: Annotated[
@@ -45,9 +45,7 @@ async def veo_text_to_video(
     ] = False,
     resolution: Annotated[
         VideoResolution | None,
-        Field(
-            description="Video resolution. Options: '4k' for highest quality, '1080p' for standard HD, 'gif' for animated GIF format. If not specified, uses the model's default resolution."
-        ),
+        Field(description="Output resolution, 720p (default) or 1080p."),
     ] = None,
     callback_url: Annotated[
         str,
@@ -100,13 +98,13 @@ async def veo_image_to_video(
     image_urls: Annotated[
         list[str],
         Field(
-            description="List of image URLs to use as reference. For first-frame mode, provide 1 image. For first-last frame mode, provide 2-3 images. The first image is the starting frame, the last image is the ending frame. Maximum 3 images."
+            description="List of image URLs to use as reference. For first-frame mode, provide 1 image. For first-last frame mode, provide 2 images. The first image is the starting frame, the last image is the ending frame. Maximum 3 images."
         ),
     ],
     model: Annotated[
         VeoModel,
         Field(
-            description="Veo model version. Note: 'veo31-fast-ingredients' is for multi-image fusion mode only. Other models support 1 image (first frame) or 2-3 images (first/last frame)."
+            description="Select veo31-lite for direct Lite pricing or pass a legacy Veo ID to keep its tariff."
         ),
     ] = DEFAULT_MODEL,
     aspect_ratio: Annotated[
@@ -123,14 +121,15 @@ async def veo_image_to_video(
     ] = False,
     resolution: Annotated[
         VideoResolution | None,
-        Field(
-            description="Video resolution. Options: '4k' for highest quality, '1080p' for standard HD, 'gif' for animated GIF format."
-        ),
+        Field(description="Output resolution, 720p (default) or 1080p."),
     ] = None,
     callback_url: Annotated[
         str,
         Field(description="Optional URL to receive a POST callback when generation completes."),
     ] = "",
+    ingredients: Annotated[
+        bool, Field(description="Use 1–3 images as ingredients with Veo 3.1 Lite.")
+    ] = False,
 ) -> str:
     """Generate AI video from one or more reference images using Veo.
 
@@ -139,7 +138,7 @@ async def veo_image_to_video(
 
     Image modes:
     - 1 image: First-frame mode - the video starts from your image
-    - 2-3 images: First-last frame mode - video interpolates between images
+    - 2 images: First-last frame mode - video interpolates between images
     - veo31-fast-ingredients model: Multi-image fusion - blends elements from all images
 
     Use this when:
@@ -152,7 +151,9 @@ async def veo_image_to_video(
     Returns:
         Task ID and generated video information including URLs and state.
     """
-    action = "ingredients2video" if model == "veo31-fast-ingredients" else "image2video"
+    action = (
+        "ingredients2video" if ingredients or model == "veo31-fast-ingredients" else "image2video"
+    )
     payload: dict = {
         "action": action,
         "prompt": prompt,

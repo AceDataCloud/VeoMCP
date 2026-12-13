@@ -33,7 +33,7 @@ When the user wants to generate video, choose the appropriate tool based on thei
 
 **Image modes:**
 - 1 image: First-frame mode (video starts from image)
-- 2-3 images: First/last frame mode (video transitions between images)
+- 2 images: First/last frame mode (video transitions between images)
 - veo31-fast-ingredients: Multi-image fusion (blends elements)
 
 **Example:** "Animate this product image"
@@ -57,22 +57,7 @@ When the user wants to generate video, choose the appropriate tool based on thei
 - Retrieving video URLs from a previous task
 
 ## Model Selection
-
-**For quality:**
-- veo31 or veo3 (non-fast versions)
-
-**For speed:**
-- veo3-fast, veo31-fast
-
-**For image fusion:**
-- veo31-fast-ingredients (image2video only)
-
-## Important Notes:
-1. Video generation is async in MCP - generation tools should return quickly with a task_id
-2. After text/image/1080p submission, poll with `veo_get_task` until the final video URLs are available
-2. Generation typically takes 1-2 minutes
-3. Use callback_url for async notifications
-4. Match aspect ratio to intended use (16:9 landscape, 9:16 portrait)
+Use `veo31-lite` for explicit Lite pricing (0.90 Credits per generation). Legacy Veo IDs run Lite and retain their existing prices.
 """
 
 
@@ -95,7 +80,7 @@ def veo_workflow_examples() -> str:
 4. Return task_id
 
 ## Workflow 3: Image Transition Video
-1. User provides 2-3 images
+1. User provides 2 images
 2. User wants a video that transitions between them
 3. Call `veo_image_to_video(prompt="Smooth transition between scenes, camera movement", image_urls=["img1", "img2", "img3"], model="veo31")`
 4. Return task_id

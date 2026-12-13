@@ -10,7 +10,7 @@ from core.types import DEFAULT_MODEL, AspectRatio, VeoModel
 from tools import task_tools, video_tools
 
 # Mirrors the `model` / `aspect_ratio` enums in the Veo OpenAPI spec.
-SPEC_MODELS = {"veo3", "veo3-fast", "veo31", "veo31-fast", "veo31-fast-ingredients"}
+SPEC_MODELS = {"veo31-lite", "veo3", "veo3-fast", "veo31", "veo31-fast", "veo31-fast-ingredients"}
 SPEC_ASPECT_RATIOS = {"16:9", "9:16"}
 SPEC_TASK_PARAMS = {
     "task_ids",
