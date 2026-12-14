@@ -37,7 +37,7 @@ For **401**, check which auth route the client used and whether the token or OAu
 - **Multi-Image Fusion** - Blend elements from multiple images
 - **1080p Upscaling** - Get high-resolution versions of generated videos
 - **Task Tracking** - Monitor generation progress and retrieve results
-- **Multiple Models** - Choose between quality and speed with various Veo models
+- **Veo 3.1 Lite** - Generate 8-second 720p or 1080p videos; older public model IDs remain pricing aliases
 
 ## Tool Reference
 
