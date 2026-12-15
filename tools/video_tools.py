@@ -17,7 +17,7 @@ from core.types import (
 from core.utils import format_video_result
 
 
-@mcp.tool(annotations=EXTERNAL_WRITE)
+@mcp.tool(annotations=EXTERNAL_WRITE.model_copy(update={"title": "Generate a video from text"}))
 async def veo_text_to_video(
     prompt: Annotated[
         str,
@@ -87,7 +87,7 @@ async def veo_text_to_video(
     return format_video_result(result)
 
 
-@mcp.tool(annotations=EXTERNAL_WRITE)
+@mcp.tool(annotations=EXTERNAL_WRITE.model_copy(update={"title": "Generate a video from an image"}))
 async def veo_image_to_video(
     prompt: Annotated[
         str,
@@ -173,7 +173,7 @@ async def veo_image_to_video(
     return format_video_result(result)
 
 
-@mcp.tool(annotations=EXTERNAL_WRITE)
+@mcp.tool(annotations=EXTERNAL_WRITE.model_copy(update={"title": "Upscale a video to 1080p"}))
 async def veo_get_1080p(
     video_id: Annotated[
         str,

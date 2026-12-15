@@ -4,7 +4,7 @@ from core.server import mcp
 from core.tool_annotations import READ
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "List Veo models"}))
 async def veo_list_models() -> str:
     """List Veo generation IDs, input limits and prices."""
     return """Veo 3.1 Lite generates 8-second videos at 720p or 1080p.
@@ -20,7 +20,7 @@ Use one or two ordered images for frames or one to three images for ingredients.
 """
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "List Veo actions"}))
 async def veo_list_actions() -> str:
     """List all available Veo API actions and corresponding tools.
 
@@ -65,7 +65,7 @@ Tips:
 """
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "Get the Veo prompt guide"}))
 async def veo_get_prompt_guide() -> str:
     """Get guidance on writing effective prompts for Veo video generation.
 
